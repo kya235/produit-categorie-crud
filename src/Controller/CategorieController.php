@@ -44,6 +44,7 @@ class CategorieController extends AbstractController
             'categorie' => $categorie,
             'form' => $form,
         ]);
+
     }
 
     #[Route('/{id}', name: 'app_categorie_show', methods: ['GET'])]
@@ -84,13 +85,32 @@ class CategorieController extends AbstractController
                 $this->addFlash('error', 'Impossible de supprimer cette catégorie car elle contient des produits.');
                 return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
             }
+            try {
+    $entityManager->remove($categorie);
+    $entityManager->flush();
+    $this->addFlash('success', 'La catégorie a été supprimée avec succès.');
+} catch (\Exception $e) {
+    $this->addFlash('error', 'Une erreur est survenue lors de la suppression.');
+}
 
-            $entityManager->remove($categorie);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'La catégorie a été supprimée avec succès.');
         }
 
         return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
     }
+    #[Route('/search', name: 'app_categorie_search', methods: ['GET'])]
+public function search(Request $request, CategorieRepository $categorieRepository): Response
+{
+    $query = $request->query->get('q');
+
+    $categories = $categorieRepository->createQueryBuilder('c')
+        ->where('c.nom LIKE :query')
+        ->setParameter('query', '%'.$query.'%')
+        ->getQuery()
+        ->getResult();
+
+    return $this->render('categorie/index.html.twig', [
+        'categories' => $categories,
+    ]);
+}
+
 } 

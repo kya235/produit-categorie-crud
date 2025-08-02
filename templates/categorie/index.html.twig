@@ -7,19 +7,15 @@
     <h1>
         <i class="bi bi-tags"></i> Catégories
     </h1>
-    {% if is_granted('ROLE_ADMIN') %}
-        <a href="{{ path('app_categorie_new') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle"></i> Nouvelle Catégorie
-        </a>
-    {% endif %}
+    <a href="{{ path('app_categorie_new') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nouvelle Catégorie
+    </a>
 </div>
 
 {% if categories is empty %}
     <div class="alert alert-info">
         <i class="bi bi-info-circle"></i> Aucune catégorie disponible.
-        {% if is_granted('ROLE_ADMIN') %}
-            <a href="{{ path('app_categorie_new') }}" class="alert-link">Créer la première catégorie</a>
-        {% endif %}
+        <a href="{{ path('app_categorie_new') }}" class="alert-link">Créer la première catégorie</a>
     </div>
 {% else %}
     <div class="row">
@@ -37,27 +33,23 @@
                                 <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-eye"></i> Voir
                                 </a>
-                                {% if is_granted('ROLE_ADMIN') %}
-                                    <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-outline-warning">
-                                        <i class="bi bi-pencil"></i> Modifier
-                                    </a>
-                                {% endif %}
+                                <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-pencil"></i> Modifier
+                                </a>
                             </div>
                         </div>
                     </div>
-                    {% if is_granted('ROLE_ADMIN') %}
-                        <div class="card-footer">
-                            <form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" style="display: inline-block" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
-                                <button class="btn btn-sm btn-outline-danger">
-                                    <i class="bi bi-trash"></i> Supprimer
-                                </button>
-                            </form>
-                        </div>
-                    {% endif %}
+                    <div class="card-footer">
+                        <form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" style="display: inline-block" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         {% endfor %}
     </div>
 {% endif %}
-{% endblock %} 
+{% endblock %}
