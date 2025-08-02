@@ -24,6 +24,9 @@ class Categorie
     #[ORM\OneToMany(mappedBy: 'categorie', targetEntity: Produit::class)]
     private Collection $produits;
 
+    #[ORM\Column(length: 255)]
+    private ?string $categorie = null;
+
     public function __construct()
     {
         $this->produits = new ArrayCollection();
@@ -91,5 +94,17 @@ class Categorie
     public function __toString(): string
     {
         return $this->nom ?? '';
+    }
+
+    public function getCategorie(): ?string
+    {
+        return $this->categorie;
+    }
+
+    public function setCategorie(string $categorie): static
+    {
+        $this->categorie = $categorie;
+
+        return $this;
     }
 } 
